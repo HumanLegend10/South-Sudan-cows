@@ -1,0 +1,37 @@
+project:
+  seed: 42
+  mode: mock_simulation
+
+aoi:
+  bbox: [24.0, 3.0, 36.0, 13.0]  # minx,miny,maxx,maxy
+  crs: EPSG:4326
+
+data:
+  output_dir: data
+  tile_size: 256
+  num_weeks: 12
+  num_tiles: 24
+  synthetic: true
+  bands: [B2, B3, B4, B8, NDVI, NDWI, NBR, ELEV, SLOPE, ASPECT, DIST_WATER, DIST_SETTLEMENT]
+  train_split: 0.7
+  val_split: 0.15
+
+training:
+  batch_size: 4
+  epochs: 3
+  lr: 0.001
+  temporal_window: 4
+
+forecast:
+  horizon_weeks: 4
+  top_k: 3
+
+paths:
+  artifacts: artifacts
+  model_fp32: artifacts/model_fp32.pt
+  model_int8: artifacts/model_int8.pt
+  onnx_path: artifacts/model.onnx
+  scaler_path: artifacts/scaler.npz
+  forecast_model: artifacts/forecast_lr.pkl
+  metadata: data/metadata.parquet
+  map_path: artifacts/forecast_map.html
